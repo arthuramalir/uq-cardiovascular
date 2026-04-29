@@ -1,0 +1,14 @@
+{
+  "method": "sobol",
+  "n_samples": 750,
+  "seed": 42,
+  "n_completed": 750,
+  "n_failed": 0,
+  "param_names": [
+    "radius_mm",
+    "r0",
+    "compliance",
+    "hr",
+    "p_mean"
+  ]
+}

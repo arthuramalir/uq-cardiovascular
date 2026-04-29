@@ -1,6 +1,18 @@
 import numpy as np
 
 
+# Initial validation package for proximal aorta WK3 (RCR)
+# Units: resistance [mmHg*s/mL], compliance [mL/mmHg]
+INITIAL_RP_DEFAULT = 0.10
+INITIAL_RD_DEFAULT = 0.90
+INITIAL_C_DEFAULT = 1.5
+
+# Suggested search bounds for initial validation
+INITIAL_RP_BOUNDS = (0.01, 0.20)
+INITIAL_RD_BOUNDS = (0.50, 1.50)
+INITIAL_C_BOUNDS = (0.5, 3.0)
+
+
 # -----------------------------------------------------------------------------
 # Fluid assumptions copied from reference paper (SI units).
 # These values are not directly used by the 0D Windkessel ODE in this skeleton,
@@ -18,6 +30,8 @@ class WindkesselParams:
     """Container for model parameters."""
 
     def __init__(self, rp, rd, c0, alpha, omega):
+        if rp <= 0.0 or rd <= 0.0 or c0 <= 0.0:
+            raise ValueError("Windkessel parameters rp, rd, and c0 must be strictly positive.")
         # Proximal resistance (inlet-to-capacitor resistance)
         self.rp = rp
         # Distal resistance (capacitor-to-outlet resistance)
@@ -33,7 +47,7 @@ class WindkesselParams:
 class SimulationConfig:
     """Container for simulation settings."""
 
-    def __init__(self, t0=0.0, t1=10.0, dt=1e-3, p0=80.0, min_compliance=1e-8):
+    def __init__(self, t0=0.0, t1=10.0, dt=1e-3, p0=80.0, min_compliance=1e-12):
         # Start time
         self.t0 = t0
         # End time
@@ -169,10 +183,10 @@ def sample_parameters(
         rd = base.rd * (1.0 + sigma[1] * xi[1])
         c0 = base.c0 * (1.0 + sigma[2] * xi[2])
 
-        # Keep physical positivity in this first skeleton.
-        rp = max(rp, 1e-6)
-        rd = max(rd, 1e-6)
-        c0 = max(c0, 1e-10)
+        # Keep samples inside initial validation bounds and physically positive.
+        rp = float(np.clip(rp, INITIAL_RP_BOUNDS[0], INITIAL_RP_BOUNDS[1]))
+        rd = float(np.clip(rd, INITIAL_RD_BOUNDS[0], INITIAL_RD_BOUNDS[1]))
+        c0 = float(np.clip(c0, INITIAL_C_BOUNDS[0], INITIAL_C_BOUNDS[1]))
 
         yield WindkesselParams(rp=rp, rd=rd, c0=c0, alpha=base.alpha, omega=base.omega)
 

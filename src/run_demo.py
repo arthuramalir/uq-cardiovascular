@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 
 from windkessel_solver import (
+    INITIAL_C_DEFAULT,
+    INITIAL_RD_DEFAULT,
+    INITIAL_RP_DEFAULT,
     SimulationConfig,
     WindkesselParams,
     monte_carlo_pressure_stats,
@@ -14,27 +18,46 @@ from windkessel_solver import (
 )
 
 
+def load_experiment_config(config_path: Path) -> dict:
+    with config_path.open("r", encoding="utf-8") as fp:
+        return json.load(fp)
+
+
 def main() -> None:
+    cfg_path = Path("config") / "experiment_config.json"
+    exp_cfg = load_experiment_config(cfg_path)
+
+    model_cfg = exp_cfg["model"]
+    sim_cfg = exp_cfg["simulation"]
+    mc_cfg = exp_cfg["monte_carlo"]
+    sens_cfg = exp_cfg["sensitivity"]
+
     params = WindkesselParams(
-        rp=1.2,
-        rd=2.8,
-        c0=1.1,
-        alpha=0.35,
-        omega=2.0 * np.pi,
+        rp=float(model_cfg.get("rp", INITIAL_RP_DEFAULT)),
+        rd=float(model_cfg.get("rd", INITIAL_RD_DEFAULT)),
+        c0=float(model_cfg.get("c0", INITIAL_C_DEFAULT)),
+        alpha=float(model_cfg.get("alpha", 0.35)),
+        omega=float(model_cfg.get("omega", 2.0 * np.pi)),
     )
-    cfg = SimulationConfig(t0=0.0, t1=8.0, dt=2e-3, p0=85.0)
+    cfg = SimulationConfig(
+        t0=float(sim_cfg["t0"]),
+        t1=float(sim_cfg["t1"]),
+        dt=float(sim_cfg["dt"]),
+        p0=float(sim_cfg["p0"]),
+        min_compliance=float(sim_cfg.get("min_compliance", 1e-12)),
+    )
 
     det = simulate(params, cfg)
 
     mc = monte_carlo_pressure_stats(
         base=params,
-        sigma=(0.15, 0.15, 0.20),
+        sigma=tuple(mc_cfg["sigma"]),
         cfg=cfg,
-        n_samples=300,
-        seed=7,
+        n_samples=int(mc_cfg["n_samples"]),
+        seed=int(mc_cfg["seed"]),
     )
 
-    sens = sensitivity_matrix_fd(params, cfg, rel_step=1e-4)
+    sens = sensitivity_matrix_fd(params, cfg, rel_step=float(sens_cfg["rel_step"]))
 
     print("Deterministic summary:")
     print(f"  Pressure mean = {np.mean(det['p']):.3f}")
@@ -50,6 +73,12 @@ def main() -> None:
     print("  F =")
     print(sens["F"])
     print(f"  cond(F) = {sens['F_cond'][0]:.3e}")
+
+    print("\nExperiment configuration:")
+    print(f"  time window = [{cfg.t0}, {cfg.t1}]")
+    print(f"  dt = {cfg.dt}")
+    print(f"  MC seed = {mc_cfg['seed']}")
+    print(f"  MC samples = {mc_cfg['n_samples']}")
 
     out_dir = Path("outputs")
     out_dir.mkdir(exist_ok=True)

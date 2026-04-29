@@ -1,0 +1,33 @@
+{
+  "definition": "Top decile of logistic-model predicted failure probability",
+  "q_mean_failure_threshold": 150.0,
+  "probability_cutoff": 0.882933631160363,
+  "n_total": 2750,
+  "n_high_risk": 275,
+  "overall_failure_rate": 0.5407272727272727,
+  "high_risk_failure_rate": 1.0,
+  "risk_lift": 1.8493611297915267,
+  "parameter_ranges": {
+    "radius_mm": {
+      "q05": 0.40206,
+      "q25": 0.408443,
+      "q50": 0.414378,
+      "q75": 0.427747,
+      "q95": 0.43919210000000003
+    },
+    "p_mean": {
+      "q05": 74.50054,
+      "q25": 79.226887,
+      "q50": 81.307355,
+      "q75": 83.3223705,
+      "q95": 86.303608
+    },
+    "r0": {
+      "q05": 0.36564,
+      "q25": 0.48698949999999996,
+      "q50": 0.559887,
+      "q75": 0.65928,
+      "q95": 0.821146
+    }
+  }
+}

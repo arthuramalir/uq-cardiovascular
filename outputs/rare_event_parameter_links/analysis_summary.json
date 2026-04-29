@@ -1,0 +1,21 @@
+{
+  "n_prior": 750,
+  "n_failure": 1487,
+  "q_mean_failure_threshold": 150.0,
+  "classifier_dataset": "uq_design_plus_rare_event_samples",
+  "n_classifier_samples": 2750,
+  "classifier_failure_fraction": 0.5407272727272727,
+  "logistic_auc": 0.9644387009931947,
+  "base_logistic_auc": 0.9258322724099759,
+  "auc_gain_from_interactions": 0.03860642858321883,
+  "top_rank_global_qmean": "p_mean",
+  "top_rank_failure": "radius_mm",
+  "outputs": {
+    "parameter_distribution_shift_csv": "outputs\\rare_event_parameter_links\\parameter_distribution_shift.csv",
+    "sensitivity_rank_comparison_csv": "outputs\\rare_event_parameter_links\\sensitivity_rank_comparison.csv",
+    "logistic_odds_ratios_csv": "outputs\\rare_event_parameter_links\\logistic_odds_ratios.csv",
+    "partial_dependence_profiles_csv": "outputs\\rare_event_parameter_links\\partial_dependence_profiles.csv",
+    "risk_phenotype_json": "outputs\\rare_event_parameter_links\\risk_phenotype_region.json",
+    "report_subsection_md": "outputs\\rare_event_parameter_links\\report_subsection_draft.md"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "locked_on": "2026-04-25",
+  "purpose": "Canonical locked artifacts for class/report citation.",
+  "artifacts": [
+    {
+      "path": "outputs/rare_event_coronary_flow/rare_event_summary.json",
+      "sha256": "A20C1C17C286B2EAA7B33FEEC2EF22DEA174DE6A6EAE11BFDFC4600F68575223",
+      "profile": "production",
+      "primary_failure": "Q_mean < 150 mL/min",
+      "pf_estimate": 7.435000000000004e-07,
+      "n_levels": 7,
+      "samples_per_level": 2000,
+      "acceptance_rates": [0.5635, 0.5195, 0.473, 0.4185, 0.321, 0.194],
+      "n_failures_final_level": 1487,
+      "key_sensitivity": {
+        "radius_mm_rho": 0.437919890098195,
+        "p_mean_rho": 0.39098835635444096,
+        "r0_rho": -0.1674709801018536
+      }
+    },
+    {
+      "path": "outputs/rare_event_validation/validation_summary.json",
+      "sha256": "C74F9A3CB70B34A295981E8276D3222A6F5798B2B96970C505DCDF4E5FE66810",
+      "profile": "quick",
+      "seed_sweep_pf_mean": 4.77777777777778e-06,
+      "seed_sweep_pf_std": 5.342584568965027e-06,
+      "seed_sweep_pf_min": 1.0000000000000004e-06,
+      "seed_sweep_pf_max": 1.2333333333333338e-05,
+      "seeds": [123, 456, 789]
+    },
+    {
+      "path": "outputs/rare_event_validation_hardened_smoke/validation_summary.json",
+      "sha256": "AE797A97EECCF8EA108EFB146E5339C99643792048B9C06A3E3C899D4E59F21D",
+      "profile": "smoke",
+      "seed_sweep_pf_mean": 0.0010000000000000002,
+      "seed_sweep_pf_std": 0.0,
+      "seed_sweep_pf_cov": 0.0,
+      "seeds": [3795412, 6587667, 1284234, 9083083],
+      "quality_gate_overall_pass": true
+    }
+  ],
+  "citation_rule": "Use only values in this file and outputs/reference_numbers_table.csv in slides/report."
+}

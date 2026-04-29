@@ -1,0 +1,63 @@
+{
+  "profile": "quick",
+  "seeds": [
+    123,
+    456,
+    789
+  ],
+  "primary_failure": {
+    "q_crit_ml_min": 150.0,
+    "definition": "Q_mean < 150"
+  },
+  "seed_sweep": {
+    "runs": [
+      {
+        "seed": 123,
+        "pf_estimate": 1.2333333333333338e-05,
+        "n_levels": 5,
+        "n_failures_final_level": 37
+      },
+      {
+        "seed": 456,
+        "pf_estimate": 1.0000000000000004e-06,
+        "n_levels": 6,
+        "n_failures_final_level": 39
+      },
+      {
+        "seed": 789,
+        "pf_estimate": 1.0000000000000004e-06,
+        "n_levels": 6,
+        "n_failures_final_level": 95
+      }
+    ],
+    "pf_mean": 4.77777777777778e-06,
+    "pf_std": 5.342584568965027e-06,
+    "pf_min": 1.0000000000000004e-06,
+    "pf_max": 1.2333333333333338e-05
+  },
+  "intermediate_event_calibration": {
+    "q_crit_ml_min": 500.0,
+    "ss_pf_estimate": 0.0005833333333333335,
+    "mc_pf_estimate": 0.0,
+    "abs_diff": 0.0005833333333333335,
+    "rel_diff_vs_mc": 583333333.3333335,
+    "mc_samples": 1200
+  },
+  "reporting_metrics": {
+    "conditional_final_level_q_mean_stats": {
+      "mean": 451.804446202859,
+      "std": 115.22689192359988,
+      "p05": 203.86225276119825,
+      "p50": 471.3672873010447,
+      "p95": 584.0970127110976
+    },
+    "unconditional_prior_q_mean_stats": {
+      "mean": 3514.651223691722,
+      "std": 1111.8274131170854,
+      "p05": 2014.207784620564,
+      "p50": 3359.234009016554,
+      "p95": 5561.008872010105
+    },
+    "unconditional_prior_pf_at_primary_threshold": 0.0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "pf_estimate": 0.0010000000000000002,
+  "n_levels": 3,
+  "levels": [
+    {
+      "level": 0,
+      "threshold": 2861.9838466941214,
+      "n_samples": 24,
+      "n_fail": 0,
+      "mean_q": 3882.058105205757,
+      "acceptance_rate": 0.7083333333333334
+    },
+    {
+      "level": 1,
+      "threshold": 2043.2436991312013,
+      "n_samples": 24,
+      "n_fail": 0,
+      "mean_q": 2457.6961449451155,
+      "acceptance_rate": 0.5833333333333334
+    },
+    {
+      "level": 2,
+      "threshold": 1654.855057636074,
+      "n_samples": 24,
+      "n_fail": 0,
+      "mean_q": 1966.5636780117711,
+      "acceptance_rate": 0.2916666666666667
+    }
+  ],
+  "n_failures_final_level": 0
+}

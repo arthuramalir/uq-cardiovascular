@@ -1,0 +1,205 @@
+{
+  "profile": "smoke",
+  "seeds": [
+    3795412,
+    6587667,
+    1284234,
+    9083083
+  ],
+  "manifest": {
+    "timestamp_utc": "2026-04-16T21:21:33.066502+00:00",
+    "profile": "smoke",
+    "seeds": [
+      3795412,
+      6587667,
+      1284234,
+      9083083
+    ],
+    "intermediate_qcrit": 500.0,
+    "mc_samples": 400,
+    "environment": {
+      "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "git_commit_short": "4f76d99",
+      "git_dirty": true
+    },
+    "config_snapshot": {
+      "model_cfg": {
+        "r_base": 0.15,
+        "r_ref_mm": 1.5,
+        "stenosis_gain": 0.1,
+        "alpha_micro": 0.3,
+        "epsilon_flow": 1e-06
+      },
+      "driver_cfg": {
+        "p_mean": 95.0,
+        "a_a": 25.0,
+        "p_sys": 120.0,
+        "p_dias": 10.0,
+        "hr": 70.0,
+        "k_im": 0.8
+      },
+      "sim_cfg": {
+        "n_cycles": 4,
+        "points_per_cycle": 80,
+        "pc0": 80.0
+      },
+      "dist_cfg": {
+        "radius_mean": 1.5,
+        "radius_std": 0.25,
+        "radius_bounds": [
+          0.4,
+          3.0
+        ],
+        "r0_mean": 0.5,
+        "r0_sigma_log": 0.3,
+        "r0_bounds": [
+          0.02,
+          5.0
+        ],
+        "c_mean": 0.002,
+        "c_sigma_log": 0.25,
+        "c_bounds": [
+          0.0002,
+          0.02
+        ],
+        "hr_mean": 70.0,
+        "hr_std": 10.0,
+        "hr_bounds": [
+          40.0,
+          140.0
+        ],
+        "pmean_mean": 95.0,
+        "pmean_std": 10.0,
+        "pmean_bounds": [
+          60.0,
+          170.0
+        ]
+      },
+      "ss_cfg": {
+        "n_samples": 24,
+        "p0": 0.1,
+        "max_levels": 3,
+        "proposal_scale": {
+          "radius_mm": 0.06,
+          "r0": 0.08,
+          "compliance": 0.0002,
+          "hr": 2.5,
+          "p_mean": 2.5
+        }
+      }
+    }
+  },
+  "primary_failure": {
+    "q_crit_ml_min": 150.0,
+    "definition": "Q_mean < 150"
+  },
+  "seed_sweep": {
+    "runs": [
+      {
+        "seed": 3795412,
+        "pf_estimate": 0.0010000000000000002,
+        "n_levels": 3,
+        "n_failures_final_level": 0,
+        "acceptance_rates": [
+          0.4583333333333333,
+          0.5416666666666666,
+          0.4583333333333333
+        ],
+        "acceptance_rate_median": 0.4583333333333333
+      },
+      {
+        "seed": 6587667,
+        "pf_estimate": 0.0010000000000000002,
+        "n_levels": 3,
+        "n_failures_final_level": 0,
+        "acceptance_rates": [
+          0.5416666666666666,
+          0.375,
+          0.25
+        ],
+        "acceptance_rate_median": 0.375
+      },
+      {
+        "seed": 1284234,
+        "pf_estimate": 0.0010000000000000002,
+        "n_levels": 3,
+        "n_failures_final_level": 0,
+        "acceptance_rates": [
+          0.7916666666666666,
+          0.5833333333333334,
+          0.5416666666666666
+        ],
+        "acceptance_rate_median": 0.5833333333333334
+      },
+      {
+        "seed": 9083083,
+        "pf_estimate": 0.0010000000000000002,
+        "n_levels": 3,
+        "n_failures_final_level": 0,
+        "acceptance_rates": [
+          0.625,
+          0.5,
+          0.5416666666666666
+        ],
+        "acceptance_rate_median": 0.5416666666666666
+      }
+    ],
+    "pf_mean": 0.0010000000000000002,
+    "pf_std": 0.0,
+    "pf_cov": 0.0,
+    "pf_mean_ci95_bootstrap": [
+      0.0010000000000000002,
+      0.0010000000000000002
+    ],
+    "bootstrap_samples": 1000,
+    "pf_min": 0.0010000000000000002,
+    "pf_max": 0.0010000000000000002
+  },
+  "intermediate_event_calibration": {
+    "q_crit_ml_min": 500.0,
+    "ss_pf_estimate": 0.0010000000000000002,
+    "mc_pf_estimate": 0.0025,
+    "abs_diff": 0.0014999999999999998,
+    "rel_diff_vs_mc": 0.5999999999999999,
+    "mc_samples": 400,
+    "mc_failures": 1
+  },
+  "reporting_metrics": {
+    "conditional_final_level_q_mean_stats": {
+      "mean": 1291.0526255275638,
+      "std": 81.01675668665665,
+      "p05": 1126.988499619109,
+      "p50": 1348.4119033754014,
+      "p95": 1363.037137335381
+    },
+    "unconditional_prior_q_mean_stats": {
+      "mean": 3576.4230227632356,
+      "std": 1108.6311350791743,
+      "p05": 1964.9253430482152,
+      "p50": 3413.155416929283,
+      "p95": 5524.599833748123
+    },
+    "unconditional_prior_pf_at_primary_threshold": 0.0
+  },
+  "quality_gates": {
+    "thresholds": {
+      "target_cov_max": 0.7,
+      "acceptance_rate_min": 0.1,
+      "acceptance_rate_max": 0.85,
+      "min_intermediate_mc_failures": 1
+    },
+    "observed": {
+      "pf_cov": 0.0,
+      "acceptance_rate_min": 0.25,
+      "acceptance_rate_max": 0.7916666666666666,
+      "intermediate_mc_failures": 1
+    },
+    "checks": {
+      "cov_pass": true,
+      "acceptance_pass": true,
+      "intermediate_mc_pass": true
+    },
+    "overall_pass": true
+  }
+}

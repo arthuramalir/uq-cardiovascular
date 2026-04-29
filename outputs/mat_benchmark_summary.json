@@ -1,0 +1,45 @@
+{
+  "n_records": 400,
+  "thresholds": {
+    "rmse_max": 5.0,
+    "systolic_error_abs_max": 8.0,
+    "diastolic_error_abs_max": 5.0,
+    "mean_pressure_error_abs_max": 3.0,
+    "phase_lag_abs_max_s": 0.03,
+    "amplitude_error_abs_max": 5.0
+  },
+  "by_dataset": {
+    "Wk3_reference_v2": {
+      "n": 200,
+      "rmse_median": 7.721057007129385,
+      "rmse_p95": 14.757596435844567,
+      "nrmse_median": 0.16800418616282137,
+      "nrmse_p95": 0.23101602495896514,
+      "corrcoef_median": 0.8704001031245613,
+      "corrcoef_p05": 0.7064059165192735,
+      "abs_systolic_error_median": 4.614425285615781,
+      "abs_diastolic_error_median": 3.1964801499498456,
+      "abs_mean_pressure_error_median": 3.413142705376334,
+      "abs_phase_lag_median_s": 0.0305,
+      "abs_amplitude_error_median": 1.4386919563387117,
+      "n_pass": 56,
+      "pass_rate": 0.28
+    },
+    "pwdb_4374_reference_v2": {
+      "n": 200,
+      "rmse_median": 1.8286874692198416,
+      "rmse_p95": 2.9520539312829084,
+      "nrmse_median": 0.05975614529548057,
+      "nrmse_p95": 0.11344311895826362,
+      "corrcoef_median": 0.9900162091065488,
+      "corrcoef_p05": 0.9590853455351113,
+      "abs_systolic_error_median": 0.7417422796297899,
+      "abs_diastolic_error_median": 0.770964843476122,
+      "abs_mean_pressure_error_median": 1.1215057358402802,
+      "abs_phase_lag_median_s": 0.0,
+      "abs_amplitude_error_median": 0.3036243509899954,
+      "n_pass": 200,
+      "pass_rate": 1.0
+    }
+  }
+}

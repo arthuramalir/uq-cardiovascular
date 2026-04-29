@@ -1,0 +1,155 @@
+{
+  "pf_estimate": 0.00010000000000000003,
+  "n_levels": 4,
+  "levels": [
+    {
+      "level": 0,
+      "threshold": 2191.15132561406,
+      "n_samples": 120,
+      "n_fail": 0,
+      "mean_q": 3494.7266166714476,
+      "acceptance_rate": 0.6583333333333333
+    },
+    {
+      "level": 1,
+      "threshold": 1061.7492398683085,
+      "n_samples": 120,
+      "n_fail": 0,
+      "mean_q": 1879.240578199025,
+      "acceptance_rate": 0.5416666666666666
+    },
+    {
+      "level": 2,
+      "threshold": 553.9475785369216,
+      "n_samples": 120,
+      "n_fail": 0,
+      "mean_q": 964.9041786318705,
+      "acceptance_rate": 0.5333333333333333
+    },
+    {
+      "level": 3,
+      "threshold": 226.81011137730644,
+      "n_samples": 120,
+      "n_fail": 0,
+      "mean_q": 537.5659322604972,
+      "acceptance_rate": 0.44166666666666665
+    }
+  ],
+  "acceptance_rates": [
+    0.6583333333333333,
+    0.5416666666666666,
+    0.5333333333333333,
+    0.44166666666666665
+  ],
+  "q_mean_stats": {
+    "mean": 294.9538328771187,
+    "std": 58.70451291832489,
+    "p05": 193.36783823502532,
+    "p50": 304.2767817454222,
+    "p95": 374.25031644475047
+  },
+  "n_failures_final_level": 5,
+  "sensitivity": {
+    "radius_mm": {
+      "spearman_rho": 0.9257668178579495,
+      "p_value": 1.1346987063456145e-51
+    },
+    "r0": {
+      "spearman_rho": 0.04386632605182211,
+      "p_value": 0.6342660728119145
+    },
+    "compliance": {
+      "spearman_rho": 0.016672749074605073,
+      "p_value": 0.856570340038983
+    },
+    "hr": {
+      "spearman_rho": 0.16452044557982723,
+      "p_value": 0.07255437640726892
+    },
+    "p_mean": {
+      "spearman_rho": -0.25602766626696555,
+      "p_value": 0.0047652288220415735
+    }
+  },
+  "manifest": {
+    "timestamp_utc": "2026-04-16T21:17:38.853641+00:00",
+    "profile": "quick",
+    "seed": 321,
+    "output_subdir": "rare_event_coronary_flow_quick_hardened",
+    "environment": {
+      "python_version": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "git_commit_short": "4f76d99",
+      "git_dirty": true
+    },
+    "config_snapshot": {
+      "model_cfg": {
+        "r_base": 0.15,
+        "r_ref_mm": 1.5,
+        "stenosis_gain": 0.1,
+        "alpha_micro": 0.3,
+        "epsilon_flow": 1e-06
+      },
+      "driver_cfg": {
+        "p_mean": 95.0,
+        "a_a": 25.0,
+        "p_sys": 120.0,
+        "p_dias": 10.0,
+        "hr": 70.0,
+        "k_im": 0.8
+      },
+      "sim_cfg": {
+        "n_cycles": 8,
+        "points_per_cycle": 120,
+        "pc0": 80.0
+      },
+      "failure_cfg": {
+        "q_crit_ml_min": 150.0
+      },
+      "dist_cfg": {
+        "radius_mean": 1.5,
+        "radius_std": 0.25,
+        "radius_bounds": [
+          0.4,
+          3.0
+        ],
+        "r0_mean": 0.5,
+        "r0_sigma_log": 0.3,
+        "r0_bounds": [
+          0.02,
+          5.0
+        ],
+        "c_mean": 0.002,
+        "c_sigma_log": 0.25,
+        "c_bounds": [
+          0.0002,
+          0.02
+        ],
+        "hr_mean": 70.0,
+        "hr_std": 10.0,
+        "hr_bounds": [
+          40.0,
+          140.0
+        ],
+        "pmean_mean": 95.0,
+        "pmean_std": 10.0,
+        "pmean_bounds": [
+          60.0,
+          170.0
+        ]
+      },
+      "ss_cfg": {
+        "n_samples": 120,
+        "p0": 0.1,
+        "max_levels": 4,
+        "proposal_scale": {
+          "radius_mm": 0.06,
+          "r0": 0.08,
+          "compliance": 0.0002,
+          "hr": 2.5,
+          "p_mean": 2.5
+        }
+      }
+    }
+  }
+}
