@@ -93,7 +93,7 @@ M3_PA_TO_ML_MMHG = 1.0e6 * 133.322     (compliance)
       min_compliance = 1e-12
   )
   params = WindkesselParams(
-      rp = rp,
+      rp = rp,a
       rd = rd,
       c0 = c0,
       alpha = 0.0,  # no time-varying compliance for Phase 1
