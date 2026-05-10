@@ -95,3 +95,30 @@ For class report and presentation, cite artifacts directly:
 - UQ: `outputs/uq_surrogate_results.json`
 - Rare-event: `outputs/rare_event_coronary_flow/rare_event_summary.json`
 - Hash lock: `outputs/analysis_artifact_lock.json`
+
+## Project Architecture (concise)
+
+A short architecture overview is included here so the repository is self-contained for reviewers.
+
+- Start at `src/core/coronary_model.py` — the core 0D coronary model and helper functions.
+- `src/simulation.py` runs `simulate_coronary_cycle()` (forward solver returning `t, pc, q_out, ...`).
+- Phase pipelines:
+	- `src/phase1_validation/` — deterministic validation and benchmark scripts.
+	- `src/phase2_uncertainty/` — design-of-experiments, surrogate training (PCE), and UQ propagation.
+	- `src/phase3_rare_events/` — Subset Simulation production pipeline for rare-event probability estimation.
+- `src/diagnostics/` contains analysis helpers used for debugging and plotting.
+
+Quick commands:
+
+```bash
+# Install deps
+pip install -r requirements.txt
+
+# Run a minimal validation
+python src/phase1_validation/benchmark_mat_dataset.py --subset-per-dataset 200 --out-dir outputs
+
+# Run a quick demo
+python src/demos/run_smoke_sim.py
+```
+
+If you need the full architecture notes, they are archived locally in the project backup (not pushed).
