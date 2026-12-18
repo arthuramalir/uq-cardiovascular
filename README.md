@@ -1,4 +1,19 @@
-# Risk-Aware Cardiovascular Modeling via Rare-Event Simulation
+# Uncertainty quantification for a 0D three-element Windkessel model
+
+How much does the simulated pressure waveform vary when proximal resistance, distal resistance and compliance are uncertain? The public pilot solves the pressure-driven WK3 equation directly with RK4 for 32 parameter draws. It uses the synthetic periodic arterial pressure driver, independent Gaussian perturbations (relative standard deviations 15%, 15%, 20%), the solver's parameter bounds, and seed 7. Configuration is in `config/experiment_config.json`.
+
+From the repository root:
+
+```sh
+python -m pip install numpy==2.0.2 matplotlib==3.10.1
+python src/wk3_pilot.py
+```
+
+![Median capacitor pressure and pointwise 5th–95th percentile envelope over the final simulated cycle](outputs/wk3_pilot.png)
+
+The shaded interval describes variation among these 32 simulated waveforms at each time point. Its width depends on the assumed input distributions.
+
+## Earlier coronary modelling and rare-event experiments
 
 This repository implements a three-phase workflow to move from deterministic coronary modeling to probabilistic clinical risk estimation.
 
